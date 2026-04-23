@@ -13,7 +13,7 @@ class DesksPage(BasePage):
         self.find(self.locators.ALL_DESKS)
 
     def get_desks_count(self):
-        return len(self.find_all(self.locators.ALL_DESKS))
+        return self.count(self.locators.ALL_DESKS)
 
     def get_category_title(self):
         return self.get_text(self.locators.DESKS_CATEGORY_TITLE)
@@ -25,9 +25,14 @@ class DesksPage(BasePage):
         self.click_element(self.locators.GRID_VIEW_BUTTON)
 
     def get_view_container_classes(self):
-        return self.find(self.locators.VIEW_CONTAINER).get_attribute("class")
+        return self.find(self.locators.VIEW_CONTAINER).get_attribute("class") or ""
 
     def wait_for_view_change(self, previous_classes: str):
-        self.wait.until(
-            lambda driver: self.get_view_container_classes() != previous_classes
+        self.driver.wait_for_function(
+            """(args) => {
+                const element = document.querySelector(args.selector);
+                return element && element.className !== args.previousClasses;
+            }""",
+            arg={"selector": self.locators.VIEW_CONTAINER, "previousClasses": previous_classes},
+            timeout=self.timeout_ms,
         )

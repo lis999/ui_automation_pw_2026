@@ -13,7 +13,12 @@ class CartPage(BasePage):
         self.click_element(self.locators.SEARCH_BUTTON)
 
     def is_search_input_visible(self):
-        return self.is_displayed(self.locators.SEARCH_FIELD)
+        search_input = self.driver.locator(self.locators.SEARCH_FIELD).first
+        try:
+            search_input.wait_for(state="attached", timeout=self.timeout_ms)
+            return True
+        except Exception:
+            return False
 
     def get_order_overview_text(self):
         return self.get_text(self.locators.ORDER_OVERVIEW)

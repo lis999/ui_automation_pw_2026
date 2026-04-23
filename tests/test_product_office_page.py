@@ -1,6 +1,3 @@
-from time import sleep
-
-
 class TestProductOfficePage:
 
     def test_product_office_page_opens(self, product_office_page):

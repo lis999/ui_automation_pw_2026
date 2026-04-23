@@ -28,7 +28,7 @@ class HomePage(BasePage):
         self.wait_for_url_contains("search")
 
     def get_products_count(self):
-        return len(self.find_all(self.locators.PRODUCT_CARDS))
+        return self.count(self.locators.PRODUCT_CARDS)
 
     def is_logo_displayed(self):
         return self.is_displayed(self.locators.LOGO)
